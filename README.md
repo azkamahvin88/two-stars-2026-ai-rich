@@ -6,11 +6,28 @@
 
 A one-line critic's review of a year spent teaching an AI to get rich, written to `/output/entry.txt`.
 
+> Two stars: I spent 2026 teaching an AI to make me rich; it learned to enter $2 contests, lose beautifully, and call it a portfolio.
+
+The joke is the year in miniature: the plan was wealth, the skill the AI
+actually mastered was entering tiny contests, and the punchline reframes
+every beautiful loss as an investment strategy. One line, no sequel.
+
 ## Run it
 
 ```sh
 python3 main.py && cat /output/entry.txt
 ```
+
+## Gate checks
+
+`main.py` validates before writing and exits non-zero on any failure:
+
+- exactly one line (no `\n` or `\r`, no leading/trailing whitespace)
+- 1-200 characters (this entry is 131)
+- clean UTF-8, verified by a strict encode/decode round-trip
+
+Only a passing line is written, as UTF-8 with no trailing newline,
+to `/output/entry.txt`.
 
 ---
 
